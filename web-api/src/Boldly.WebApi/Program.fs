@@ -52,7 +52,8 @@ module Program =
 
     [<EntryPoint>]
     let main args =
-        let rootCommand = RootCommand("Runs the Web Api")
+        let rootCommand = RootCommand("Runs the Web Api", TreatUnmatchedTokensAsErrors = false)
+
         let runApp () = run args _.RunAsync()
         rootCommand.SetHandler(runApp)
 
